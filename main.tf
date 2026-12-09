@@ -8,5 +8,15 @@ resource "azurerm_cost_anomaly_alert" "cost_anomaly_alerts" {
   message            = each.value.message
   notification_email = each.value.notification_email
   subscription_id    = each.value.subscription_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
